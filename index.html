@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>108 에너지 상담카드</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:20px}
+button{padding:15px 20px;margin:10px;font-size:18px;border-radius:12px;border:none;background:#ff5c8a;color:#fff}
+.card{display:inline-block;padding:20px;margin:10px;border-radius:16px;background:#222}
+</style>
+</head>
+<body>
+<h1>108 에너지 상담카드</h1>
+<p>카드 3장을 선택하세요</p>
+<div id="cards"></div>
+<div id="result" style="margin-top:30px;font-size:18px;"></div>
+
+<script>
+const cards=[];
+const branches=["자","축","인","묘","진","사","오","미","신","유","술","해"];
+const shapes=["역삼각","원형","삼각","사각","별","다이아","오각","S","이중원"];
+
+branches.forEach(b=>{
+ shapes.forEach(s=>{
+   cards.push(b+"-"+s);
+ });
+});
+
+const cardsDiv=document.getElementById("cards");
+cards.forEach(c=>{
+ const btn=document.createElement("button");
+ btn.innerText=c;
+ btn.onclick=()=>selectCard(c);
+ cardsDiv.appendChild(btn);
+});
+
+let selected=[];
+function selectCard(c){
+ if(selected.length<3){
+   selected.push(c);
+ }else{
+   selected.shift();
+   selected.push(c);
+ }
+ if(selected.length===3){
+   document.getElementById("result").innerText=
+   "선택카드:\n"+selected.join(", ")+"\n\n지금은 흐름이 바뀌는 시기입니다. 결정과 실행이 중요합니다.";
+ }
+}
+</script>
+</body>
+</html>
